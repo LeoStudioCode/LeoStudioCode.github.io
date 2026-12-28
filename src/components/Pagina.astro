@@ -1,0 +1,834 @@
+---
+// Página completa en los dos idiomas: cada texto va junto como t('español', 'English').
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import fotoCara from '../assets/img/leonardo-cara.jpg';
+import fotoGraduacion from '../assets/img/leonardo-graduacion.jpg';
+import Captura from './Captura.astro';
+import Proyecto from './Proyecto.astro';
+import VideoDemo from './VideoDemo.astro';
+
+import monitorCuadre from '../assets/img/monitor-cuadre.png';
+import monitorGuardias from '../assets/img/monitor-guardias.png';
+import monitorLogin from '../assets/img/monitor-login.png';
+import monitorUsuarios from '../assets/img/monitor-usuarios.png';
+import reportesCentros from '../assets/img/reportes-centros.png';
+import reportesRetiros from '../assets/img/reportes-retiros.png';
+import reportesEfectivo from '../assets/img/reportes-efectivo-tabla.png';
+import reportesFacturas from '../assets/img/reportes-facturas.png';
+import helpcar from '../assets/img/helpcar-principal.png';
+import posTicket from '../assets/img/pos-ticket.png';
+import posReporte from '../assets/img/pos-reporte.png';
+import posCatalogo from '../assets/img/pos-catalogo.png';
+import quizzTema from '../assets/img/quizz-tema.png';
+import quizzIa from '../assets/img/quizz-ia.png';
+import bitacorasRevision from '../assets/img/bitacoras-revision.png';
+import ideasProyectos from '../assets/img/ideas-proyectos.png';
+import ideasFicha from '../assets/img/ideas-ficha.png';
+import petroleraHero from '../assets/img/petrolera-hero.png';
+import kikeHero from '../assets/img/kike-hero.png';
+import essencePanel from '../assets/img/essence-panel.png';
+import essencePanelServicios from '../assets/img/essence-panel-servicios.png';
+
+interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const t = (es: string, ingles: string) => (en ? ingles : es);
+
+const descripcion = t(
+  'Leonardo Madrigal Pardo — desarrollador full-stack en Villahermosa. Aplicaciones web, de escritorio y móviles, chatbots con IA y servidores con Windows Server y Linux.',
+  'Leonardo Madrigal Pardo, full-stack developer in Villahermosa, Mexico. Web, desktop and mobile apps, AI chatbots, and Windows Server and Linux servers.'
+);
+---
+
+<Base lang={lang} titulo={t('Portafolio de Leonardo Madrigal', 'Leonardo Madrigal’s Portfolio')} descripcion={descripcion}>
+  <!-- ══════════════════════ PORTADA ══════════════════════ -->
+  <header class="hero">
+    <nav class="idioma" aria-label={t('Idioma', 'Language')}>
+      <a href="/" lang="es" hreflang="es" data-idioma="es" aria-label="ES, español" aria-current={en ? undefined : 'page'}>ES</a>
+      <span aria-hidden="true">|</span>
+      <a href="/en/" lang="en" hreflang="en" data-idioma="en" aria-label="EN, English" aria-current={en ? 'page' : undefined}>EN</a>
+    </nav>
+    <div class="wrap hero-grid">
+      <div class="hero-texto">
+        <div class="persona reveal">
+          <Image class="cara" src={fotoCara} alt={t('Foto de Leonardo Madrigal', 'Photo of Leonardo Madrigal')} widths={[120, 240, 360]} sizes="120px" format="webp" quality={85} loading="eager" />
+          <div>
+            <h1 class="h-xxl nombre">Leonardo<br />Madrigal</h1>
+            <p class="carrera">{t('Ingeniero en Desarrollo y Gestión de Software', 'Software Development and Management Engineer')}</p>
+          </div>
+        </div>
+        <p class="lead reveal d1">
+          {t('Desarrollador full-stack. Construyo aplicaciones web, de escritorio y móviles, chatbots con IA, y sé montar y administrar servidores con Windows Server y Linux.', 'Full-stack developer. I build web, desktop and mobile apps and AI chatbots, and I can set up and manage Windows Server and Linux servers.')}
+        </p>
+        <p class="busco reveal d2">{t('Abierto a nuevos proyectos y retos.', 'Open to new projects and challenges.')}</p>
+        <ul class="ficha reveal d2">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+            {t('Villahermosa, Tabasco, México', 'Villahermosa, Tabasco, Mexico')}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"></path></svg>
+            {t('Remoto o presencial', 'Remote or on-site')}
+          </li>
+        </ul>
+        <div class="enlaces reveal d3">
+          <a class="enlace vivo" href={`/cv/Leonardo-Madrigal-CV-${en ? 'EN' : 'ES'}.pdf`} download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"></path></svg>
+            {t('Descargar CV', 'Download CV')}
+          </a>
+          <a class="enlace" href={`/cv/Leonardo-Madrigal-CV-${en ? 'ES' : 'EN'}.pdf`} download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"></path></svg>
+            {t('CV en inglés', 'CV in Spanish')}
+          </a>
+        </div>
+        <div class="enlaces contactos reveal d3">
+          <a class="enlace" href="mailto:leonidaismadrigalpardo@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg>
+            leonidaismadrigalpardo@gmail.com
+          </a>
+          <a class="enlace" href="mailto:leomadrigalpardo@outlook.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 6 10-6"></path></svg>
+            leomadrigalpardo@outlook.com
+          </a>
+          <a class="enlace" href="tel:+529932408301">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path></svg>
+            +52 993 240 8301
+          </a>
+          <a class="enlace" href="https://github.com/LeoStudioCode" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49l-.01-1.71c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"></path></svg>
+            github.com/LeoStudioCode
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-pila" aria-hidden="false">
+        <div class="pila-item p1 reveal d1">
+          <Captura lang={lang} prueba src={monitorCuadre} alt={t('Tablero de cuadre diario del Monitor de Ventas', 'Monitor de Ventas daily reconciliation dashboard')} etiqueta={t('Monitor de Ventas, conciliación contra SAP', 'Monitor de Ventas, reconciliation against SAP')} pie={t('Monitor de Ventas: tablero de cuadre diario', 'Monitor de Ventas: daily reconciliation dashboard')} ancho={1400} prioridad={true} />
+        </div>
+        <div class="pila-item p2 reveal d2">
+          <Captura lang={lang} src={kikeHero} alt={t('Portada del sitio de Essence Beauty', 'Essence Beauty home page')} etiqueta="Essence Beauty" pie={t('Essence Beauty: landing en Astro', 'Essence Beauty: landing page built with Astro')} ancho={900} />
+        </div>
+        <div class="pila-item p3 reveal d3">
+          <Captura lang={lang} src={quizzTema} alt={t('Pantalla de un tema en QuizzApp', 'A topic screen in QuizzApp')} etiqueta="QuizzApp" pie={t('QuizzApp: un tema con sus modos de estudio', 'QuizzApp: a topic and its study modes')} ancho={900} />
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════ CHATBOTS Y AGENTES ══════════════════════ -->
+  <section class="seccion alterna" id="chatbots">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2 class="h-sec">{t('Chatbots y agentes de IA', 'AI chatbots and agents')}</h2>
+        <p>{t('Un chatbot que usa herramientas reales y un agente que analiza el mercado con dinero simulado.', 'A chatbot that uses real tools and an agent that analyzes the market with simulated money.')}</p>
+      </div>
+
+      <Proyecto
+        lang={lang}
+        nombre="Chatbot"
+        clave="Chatbot de WhatsApp"
+        tipo={t('Agente de IA con herramientas propias', 'AI agent with custom-built tools')}
+        resumen={t('Recibe por WhatsApp y Telegram texto, notas de voz y fotos. El modelo escoge la herramienta y el código la ejecuta: anota gastos, pone recordatorios, crea documentos y resume videos.', 'Takes text messages, voice notes and photos on WhatsApp and Telegram. The model picks the tool and the code runs it: it logs expenses, sets reminders, creates documents and summarizes videos.')}
+        stack={['JavaScript', 'Node.js', 'OpenClaw', 'SQLite', 'Python', 'Linux', 'Telegram', 'Gemini']}
+        datos={[t('35 herramientas propias en 5 módulos, más un candado de seguridad', '35 custom tools in 5 modules, plus a safety lock'), t('Pide un «sí» antes de escribirle a alguien más', 'Asks for a “yes” before messaging anyone else'), t('Transcribe los audios en el mismo servidor', 'Transcribes audio on the same server'), t('Cada usuario tiene su propio chatbot, aislado de los demás', 'Each user has their own chatbot, isolated from the others')]}
+        estado="ninguno"
+      >
+        <VideoDemo lang={lang} archivo="chatbot" segundos={49} etiqueta="Chatbot" descripcion={t('Video del chatbot: se le escribe, se le habla o se le manda la foto de un ticket; guarda el gasto y, antes de mandar un mensaje a otra persona, espera un «sí»', 'Chatbot video: you text it, talk to it or send it a photo of a receipt; it saves the expense and, before messaging another person, it waits for a “yes”')} />
+        <ol class="pasos" aria-label={t('Cómo trabaja el chatbot', 'How the chatbot works')}>
+          <li><b>{t('Recibe', 'Receives')}</b>{t('Texto, voz o foto. La voz se transcribe primero.', 'Text, voice or photo. Voice is transcribed first.')}</li>
+          <li><b>{t('Decide', 'Decides')}</b>{t('El modelo entiende la petición y escoge la herramienta.', 'The model understands the request and picks the tool.')}</li>
+          <li><b>{t('Confirma', 'Confirms')}</b>{t('Lo delicado espera un «sí»; lo revisa el código, no la IA.', 'Sensitive actions wait for a “yes”; the code checks it, not the AI.')}</li>
+          <li><b>{t('Ejecuta', 'Runs')}</b>{t('Consulta o guarda en la base de datos y contesta.', 'Reads from or writes to the database, then replies.')}</li>
+        </ol>
+      </Proyecto>
+
+      <div class="infra">
+        <div class="infra-card reveal">
+          <h3>{t('Agente que analiza el mercado', 'Market analysis agent')}</h3>
+          <p>
+            {t('Cada mañana un agente lee precios y noticias y da su calificación; el programa solo compra si hay luz verde. Corre junto a otra versión sin IA para comparar cuál decide mejor. Todo con dinero simulado. Integré dos proyectos de código abierto, TradingAgents y Freqtrade.', 'Every morning an agent reads prices and news and gives its rating; the program only buys on a green light. It runs alongside a version without AI to compare which one decides better. All with simulated money. I integrated two open-source projects, TradingAgents and Freqtrade.')}
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">TradingAgents</span><span class="chip">Freqtrade</span><span class="chip">Linux</span>
+          </div>
+        </div>
+        <div class="infra-card reveal d1">
+          <h3>{t('IA dentro de otras aplicaciones', 'AI inside other apps')}</h3>
+          <p>
+            {t('También la uso donde ahorra trabajo: lee hojas escritas a mano y marca lo que no cuadra, y da una segunda opinión cuando un estudiante falla una respuesta.', 'I also use it where it saves work: it reads handwritten sheets and flags what doesn’t add up, and gives a second opinion when a student gets an answer wrong.')}
+          </p>
+          <div class="enlaces">
+            <a class="enlace" href="#bitacoras">{t('Lectura de bitácoras', 'Logbook reader')}</a>
+            <a class="enlace" href="#quizzapp">QuizzApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ PRODUCCIÓN ══════════════════════ -->
+  <section class="seccion" id="trabajo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2 class="h-sec">{t('Proyectos en mi trabajo', 'Work projects')}</h2>
+        <p>{t('Las capturas usan datos de prueba, no información real de la empresa.', 'Screenshots use sample data, not real company information. The interfaces are in Spanish.')}</p>
+      </div>
+
+      <Proyecto
+        lang={lang}
+        nombre="Monitor de Ventas"
+        tipo={t('Aplicación web con Laravel', 'Web app with Laravel')}
+        resumen={t('Sistema web que concilia las ventas de cada sucursal contra SAP. Detecta diferencias, da seguimiento al cierre del día y organiza el trabajo del equipo: guardias, usuarios y permisos.', 'Web system that reconciles each branch’s sales against SAP. It detects discrepancies, tracks the daily closing and organizes the team’s work: shifts, users and permissions.')}
+        nota={t('Desarrollado para el área donde trabajo, en una cadena de tiendas.', 'Developed for the department where I work, at a retail chain.')}
+        stack={['PHP', 'Laravel', 'Blade', 'SAP HANA', 'SQL Server', 'Bootstrap']}
+        datos={[t('Más de 30,000 líneas, 144 commits', 'Over 30,000 lines, 144 commits'), t('14 módulos, 28 modelos', '14 modules, 28 models'), t('Roles, permisos y bitácora', 'Roles, permissions and audit log')]}
+      >
+        <VideoDemo lang={lang} archivo="monitor" segundos={66} etiqueta={t('Monitor de Ventas', 'Monitor de Ventas')} descripcion={t('Video del Monitor de Ventas: el tablero compara la venta de cada tienda contra SAP, consulta el servidor local de la tienda por si la réplica va atrasada y revisa ticket por ticket hasta encontrar los que faltan en SAP', 'Monitor de Ventas video: the dashboard compares each store’s sales against SAP, checks the store’s local server in case replication is behind, and goes ticket by ticket until it finds the ones missing in SAP')} />
+        <Captura lang={lang} prueba src={monitorCuadre} alt={t('Tablero mensual con una fila por centro y una columna por día', 'Monthly dashboard with one row per cost center and one column per day')} etiqueta={t('Conciliación contra SAP: mes completo', 'Reconciliation against SAP: full month')} pie={t('Cada color es un estado del cuadre: OK, saldo por depositar, diferencia, falta recálculo…', 'Each color is a reconciliation status: OK, pending deposit, discrepancy, needs recalculation…')} ancho={1400} />
+        <div class="par">
+          <Captura lang={lang} prueba src={monitorGuardias} alt={t('Rol de guardias semanal por áreas', 'Weekly shift schedule by area')} etiqueta={t('Rol de guardias', 'Shift schedule')} pie={t('Rol de guardias: horarios por área, con copiado de semana a semana', 'Shift schedule: hours by area, with week-to-week copying')} ancho={900} />
+          <Captura lang={lang} prueba src={monitorUsuarios} alt={t('Pantalla de usuarios del sistema con roles', 'System users screen with roles')} etiqueta={t('Usuarios y roles', 'Users and roles')} pie={t('Alta de usuarios con perfiles y permisos por módulo', 'User setup with profiles and per-module permissions')} ancho={900} />
+        </div>
+        <Captura lang={lang} prueba src={monitorLogin} alt={t('Pantalla de inicio de sesión del Monitor de Ventas', 'Monitor de Ventas sign-in screen')} etiqueta={t('Inicio de sesión', 'Sign in')} pie={t('Inicio de sesión del Monitor de Ventas', 'Monitor de Ventas sign-in')} ancho={1400} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        nombre="Reportes Contables"
+        tipo={t('Aplicación web con Laravel + Livewire', 'Web app with Laravel + Livewire')}
+        resumen={t('Tres reportes para Contabilidad: los retiros de efectivo, el efectivo cobrado en cada tienda y la conciliación de facturas entre el punto de venta y SAP. Cada uno se exporta a Excel.', 'Three reports for Accounting: cash withdrawals, cash collected at each store and invoice reconciliation between the point of sale and SAP. Each one exports to Excel.')}
+        stack={['PHP', 'Laravel', 'Livewire', 'SQL Server', 'SAP', 'Excel']}
+        datos={[t('3 módulos: retiros, efectivo y facturas', '3 modules: withdrawals, cash and invoices'), t('Consulta directa a la tienda en retiros y efectivo', 'Queries the store directly for withdrawals and cash'), t('Roles y permisos por módulo', 'Per-module roles and permissions')]}
+        invertido={true}
+      >
+        <Captura lang={lang} prueba src={reportesFacturas} alt={t('Conciliación de facturas con centros que cuadran y diferencias', 'Invoice reconciliation showing matching cost centers and discrepancies')} etiqueta={t('Conciliación de facturas', 'Invoice reconciliation')} pie={t('Conciliación de facturas: cada centro contra SAP, con sus diferencias marcadas', 'Invoice reconciliation: each cost center against SAP, with discrepancies flagged')} ancho={1440} />
+        <div class="par">
+          <Captura lang={lang} prueba src={reportesRetiros} alt={t('Reporte de retiros de efectivo por centro y cajero', 'Cash withdrawal report by cost center and cashier')} etiqueta={t('Retiros (F9)', 'Withdrawals (F9)')} pie={t('Retiros de efectivo de todos los centros, con su cierre', 'Cash withdrawals from all cost centers, with their closing')} ancho={900} />
+          <Captura lang={lang} prueba src={reportesEfectivo} alt={t('Reporte de efectivo cobrado por centro con cashback', 'Report of cash collected by cost center, with cashback')} etiqueta={t('Efectivo', 'Cash')} pie={t('Efectivo cobrado por tienda, menos cashback', 'Cash collected per store, minus cashback')} ancho={900} />
+        </div>
+        <Captura lang={lang} prueba src={reportesCentros} alt={t('Catálogo de centros con filtros y estado', 'Cost center catalog with filters and status')} etiqueta={t('Catálogo de centros', 'Cost center catalog')} pie={t('Catálogo de centros: de dónde se leen los datos de cada tienda', 'Cost center catalog: where each store’s data is read from')} ancho={1200} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        nombre="HelpCAR"
+        tipo={t('Escritorio con C# / WinForms', 'Desktop app with C# / WinForms')}
+        resumen={t('Aplicación de escritorio para el área: consulta el ticket de cualquier tienda, regenera un cierre que no subió y saca el reporte del día. Se actualiza sola en cada sucursal.', 'Desktop app for the department: it looks up receipts from any store, regenerates a closing that failed to upload and produces the daily report. It updates itself at every branch.')}
+        stack={['C#', 'WinForms', '.NET 4.7.2', 'SQL Server', 'ClosedXML', 'FTP']}
+        datos={[t('8,800 líneas, 25 versiones', '8,800 lines, 25 releases'), t('Actualizador propio', 'Custom-built updater'), t('Conexión por VPN a cada tienda', 'VPN connection to each store')]}
+      >
+        <Captura lang={lang} prueba src={helpcar} alt={t('Ventana principal de HelpCAR con sus módulos', 'HelpCAR main window and its modules')} etiqueta="HelpCAR v2.3" pie={t('Seis módulos en una sola ventana; abajo a la izquierda, la versión instalada', 'Six modules in one window; the installed version is at the bottom left')} ancho={1180} />
+      </Proyecto>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════ POR MI CUENTA ══════════════════════ -->
+  <section class="seccion alterna" id="por-mi-cuenta">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2 class="h-sec">{t('Proyectos personales', 'Personal projects')}</h2>
+        {en && <p>The interfaces are in Spanish.</p>}
+      </div>
+
+      <Proyecto
+        lang={lang}
+        nombre={t('Punto de venta', 'Point of Sale')}
+        clave="Punto de venta"
+        tipo={t('Escritorio con TypeScript + Electron', 'Desktop app with TypeScript + Electron')}
+        resumen={t('Un punto de venta para tiendas de abarrotes y mayoreo que funciona sin internet. Cobro, corte de caja, inventario, devoluciones y reportes, todo con el teclado.', 'A point-of-sale system for grocery and wholesale stores that works offline. Checkout, cash drawer close-out, inventory, returns and reports, all from the keyboard.')}
+        stack={['TypeScript', 'Electron', 'SQLite', 'Zod']}
+        datos={[t('Las ventas se guardan en la misma caja, sin depender de internet', 'Sales are saved on the register itself, with no internet needed'), t('Dinero en centavos, nunca decimales', 'Money stored in cents, never decimals'), t('Respaldos automáticos y recuperación de base dañada', 'Automatic backups and corrupted-database recovery')]}
+        estado="ninguno"
+      >
+        <VideoDemo lang={lang} archivo="pos" segundos={42} etiqueta={t('Punto de venta', 'Point of Sale')} descripcion={t('Video del punto de venta: se escanean productos, se cobra con el teclado, sale el ticket, la caja sigue funcionando sin internet y al final se hace el corte', 'Point-of-sale video: products are scanned, payment is taken from the keyboard, the receipt prints, the register keeps working offline and the drawer is closed out at the end')} />
+        <Captura lang={lang} prueba src={posTicket} alt={t('Pantalla de venta con un ticket de seis productos', 'Sales screen with a six-item receipt')} etiqueta={t('Venta', 'Checkout')} pie={t('La venta: se escanea o se escribe la clave y el total se arma solo', 'Checkout: scan or type the product code and the total builds itself')} ancho={1440} />
+        <div class="par">
+          <Captura lang={lang} prueba src={posReporte} alt={t('Reporte de ventas del día por forma de pago y departamento', 'Daily sales report by payment method and department')} etiqueta={t('Reporte del día', 'Daily report')} pie={t('Reporte del día: por forma de pago y por departamento', 'Daily report: by payment method and by department')} ancho={900} />
+          <Captura lang={lang} prueba src={posCatalogo} alt={t('Catálogo de productos con clave, tipo y precio', 'Product catalog with code, type and price')} etiqueta={t('Catálogo', 'Catalog')} pie={t('Catálogo de productos, por pieza o a granel', 'Product catalog, sold by the piece or in bulk')} ancho={900} />
+        </div>
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        id="quizzapp"
+        nombre="QuizzApp"
+        tipo={t('App web instalable con React', 'Installable web app with React')}
+        resumen={t('Para estudiar con tarjetas: modos de repaso, examen y emparejar. Califica las respuestas escritas y, si no reconoce la tuya, una IA la revisa. La hice para un grupo de estudiantes de medicina.', 'For studying with flashcards: review, exam and matching modes. It grades written answers, and if it doesn’t recognize yours, an AI reviews it. I built it for a group of medical students.')}
+        stack={['React', 'TypeScript', 'Vite', 'Tailwind', 'Supabase', 'PWA', 'Gemini']}
+        datos={[t('Se puede estudiar sin internet', 'You can study offline'), t('Se instala en Android y Windows', 'Installs on Android and Windows'), t('Pruebas automáticas con Playwright', 'Automated tests with Playwright')]}
+        estado="ninguno"
+        invertido={true}
+        enlace={{ href: 'https://quizzapp-potaxies.vercel.app', texto: t('Abrir la app', 'Open the app') }}
+      >
+        <VideoDemo lang={lang} archivo="quizz" segundos={51} etiqueta="QuizzApp" descripcion={t('Video de QuizzApp: se estudia con tarjetas, una IA revisa la respuesta escrita cuando la app duda, se hace un examen, sigue funcionando sin internet y tiene un panel de administración con límite de IA por cuenta', 'QuizzApp video: you study with flashcards, an AI reviews your written answer when the app is unsure, you take an exam, it keeps working offline, and there is an admin panel with a per-account AI limit')} />
+        <Captura lang={lang} src={quizzTema} alt={t('Pantalla de un tema con sus modos de estudio y avance', 'Topic screen with its study modes and progress')} etiqueta={t('Tema', 'Topic')} pie={t('Cada tema con sus cuatro modos de estudio y el avance', 'Each topic with its four study modes and your progress')} ancho={1366} />
+        <Captura lang={lang} src={quizzIa} alt={t('Respuesta incorrecta con la segunda opinión de la IA', 'Wrong answer with the AI’s second opinion')} etiqueta={t('Segunda opinión con IA', 'AI second opinion')} pie={t('Si la respuesta escrita falla, la IA revisa si fue error de concepto o de redacción', 'If a written answer is marked wrong, the AI checks whether it was the concept or the wording')} ancho={1366} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        id="bitacoras"
+        nombre={t('Lectura de bitácoras con IA', 'AI logbook reader')}
+        clave="Lectura de bitácoras con IA"
+        tipo={t('Aplicación web con Python + React', 'Web app with Python + React')}
+        resumen={t('Se sube la foto de una hoja de presiones escrita a mano; la IA la lee y la deja lista para el Excel. Lo que no cuadra con el historial del pozo se marca para que una persona lo revise antes de exportar.', 'You upload a photo of a handwritten pressure log; the AI reads it and gets it ready for Excel. Anything that doesn’t match the well’s history is flagged for a person to review before exporting.')}
+        stack={['Python', 'FastAPI', 'React', 'TypeScript', 'Mantine', 'Gemini']}
+        datos={[t('Revisión lado a lado: foto y tabla', 'Side-by-side review: photo and table'), t('Detecta valores fuera de rango', 'Detects out-of-range values'), t('Publicada en Linux con HTTPS', 'Deployed on Linux with HTTPS')]}
+        estado="ninguno"
+      >
+        <Captura lang={lang} prueba src={bitacorasRevision} alt={t('Hoja escrita a mano junto a la tabla que leyó la IA, con un valor marcado', 'Handwritten sheet next to the table the AI read, with one value flagged')} etiqueta={t('Revisión de una hoja', 'Reviewing a sheet')} pie={t('La IA leyó «530» donde el pozo suele marcar 40–65 y propone 53', 'The AI read “530” where the well usually shows 40–65, and suggests 53')} ancho={1440} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        id="ideas"
+        nombre="Ideas"
+        tipo={t('App web instalable con React + Node.js', 'Installable web app with React + Node.js')}
+        resumen={t('Para anotar ideas, fotos, audios y archivos y separarlos por proyecto. Cada proyecto tiene su ficha con el siguiente paso, los pendientes y el costo, y se puede compartir con otras personas.', 'For capturing ideas, photos, audio and files and sorting them by project. Each project has an overview sheet with the next step, open tasks and cost, and can be shared with other people.')}
+        stack={['React', 'Vite', 'Tailwind', 'Node.js', 'Fastify', 'SQLite']}
+        datos={[t('API REST propia', 'Custom REST API'), t('Permisos por espacio: dueño, editor y lector', 'Workspace permissions: owner, editor and viewer'), t('98 pruebas automáticas en el servidor', '98 automated server tests')]}
+        estado="ninguno"
+        invertido={true}
+      >
+        <Captura lang={lang} prueba src={ideasProyectos} alt={t('Lista de proyectos con su estado, prioridad y siguiente paso', 'Project list with status, priority and next step')} etiqueta={t('Proyectos', 'Projects')} pie={t('Cada proyecto con su estado, su prioridad y lo que sigue', 'Each project with its status, priority and what comes next')} ancho={1366} />
+        <Captura lang={lang} prueba src={ideasFicha} alt={t('Ficha de un proyecto con qué es, por qué, qué se necesita y el siguiente paso', 'Project overview: what it is, why, what it needs and the next step')} etiqueta={t('Ficha del proyecto', 'Project overview')} pie={t('La ficha: qué es, qué se necesita, cuánto costaría y para cuándo', 'The overview: what it is, what it needs, what it would cost and by when')} ancho={1366} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        nombre={t('Landing para servicios petroleros', 'Oilfield services landing page')} clave="Landing petrolera"
+        tipo={t('Landing page con Astro', 'Landing page with Astro')}
+        resumen={t('Diseño de muestra para una empresa de servicios petroleros, con gráficos 3D hechos con Three.js.', 'Sample design for an oilfield services company, with 3D graphics built with Three.js.')}
+        stack={['Astro', 'Tailwind', 'Three.js', 'Vercel']}
+        estado="ninguno"
+      >
+        <Captura lang={lang} prueba src={petroleraHero} alt={t('Portada de una landing para servicios petroleros', 'Home page of an oilfield services landing page')} etiqueta={t('Servicios petroleros', 'Oilfield services')} pie={t('Portada con gráficos 3D', 'Home page with 3D graphics')} ancho={1400} />
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        nombre="Essence Beauty"
+        tipo={t('Landing page con Astro', 'Landing page with Astro')}
+        resumen={t('Landing para una estética: galería, video del proceso, servicios, reseñas y citas por WhatsApp. Incluye un panel para gestionar la página.', 'Landing page for a beauty salon: gallery, process video, services, reviews and booking over WhatsApp. It includes an admin panel to manage the page.')}
+        stack={['Astro', 'Tailwind', 'Vercel']}
+        estado="ninguno"
+        invertido={true}
+        enlace={{ href: 'https://enrique-web.vercel.app', texto: t('Ver sitio', 'Visit site') }}
+      >
+        <Captura lang={lang} src={kikeHero} alt={t('Portada de Essence Beauty', 'Essence Beauty home page')} etiqueta="Essence Beauty" pie={t('Essence Beauty: portada de la landing', 'Essence Beauty: landing page home')} ancho={1400} />
+        <div class="par">
+          <Captura lang={lang} prueba src={essencePanel} alt={t('Panel de administración con las secciones de la página', 'Admin panel with the page’s sections')} etiqueta={t('Panel de administración', 'Admin panel')} pie={t('Panel para gestionar la página, sección por sección', 'Panel to manage the page, section by section')} ancho={900} />
+          <Captura lang={lang} prueba src={essencePanelServicios} alt={t('Edición de precios y servicios en el panel', 'Editing prices and services in the panel')} etiqueta={t('Precios y servicios', 'Prices and services')} pie={t('Edición de precios y servicios desde el panel', 'Editing prices and services from the panel')} ancho={900} />
+        </div>
+      </Proyecto>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ SERVIDORES ══════════════════════ -->
+  <section class="seccion" id="servidores">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2 class="h-sec">{t('Servidores', 'Servers')}</h2>
+        <p>{t('Monté y administro mi propio servidor Linux; ahí corren varias de mis aplicaciones.', 'I built and manage my own Linux server; several of my apps run on it.')}</p>
+      </div>
+
+      <div class="infra">
+        <div class="infra-card reveal">
+          <h3>{t('Servidor propio con Proxmox', 'My own Proxmox server')}</h3>
+          <p>
+            {t('Cada aplicación vive aislada en su propio contenedor. Arranca sola, se respalda sola todos los días y guarda una copia completa cada semana.', 'Each app runs isolated in its own container. It starts on its own, backs itself up every day and keeps a full copy every week.')}
+          </p>
+          <ul class="rasgos">
+            <li>{t('Respaldos automáticos', 'Automatic backups')}</li>
+            <li>{t('Conexión cifrada con HTTPS', 'Encrypted HTTPS connection')}</li>
+            <li>{t('Arranque automático', 'Automatic startup')}</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Proxmox</span><span class="chip">Linux</span><span class="chip">Bash</span>
+          </div>
+        </div>
+
+        <div class="infra-card reveal d1">
+          <h3>{t('Panel de control web', 'Web control panel')}</h3>
+          <p>
+            {t('Una app en Python para encender, apagar, respaldar y actualizar los servicios del servidor desde el celular, con el avance en tiempo real.', 'A Python app to start, stop, back up and update the server’s services from a phone, with real-time progress.')}
+          </p>
+          <ul class="rasgos">
+            <li>{t('Se usa desde el celular', 'Works from a phone')}</li>
+            <li>{t('Avance en tiempo real', 'Real-time progress')}</li>
+            <li>{t('Conexión cifrada con HTTPS', 'Encrypted HTTPS connection')}</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">HTTPS</span><span class="chip">SSH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="automatiza reveal">
+        <h3>{t('Monitoreo no-break', 'UPS monitoring')}</h3>
+        <ul>
+          <li>{t('Avisa por Telegram cuando se va la luz y cuánto respaldo queda.', 'Sends a Telegram alert when the power goes out, with the battery time left.')}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ HERRAMIENTAS Y TRAYECTORIA ══════════════════════ -->
+  <section class="seccion alterna" id="perfil">
+    <div class="wrap perfil-grid">
+      <div class="reveal">
+        <h2 class="h-sec">{t('Herramientas', 'Tools')}</h2>
+        <dl class="stack">
+          {[
+            { cat: t('Lenguajes', 'Languages'), items: [['PHP', 'php'], ['C#', 'csharp'], ['TypeScript', 'typescript'], ['JavaScript', 'javascript'], ['Python', 'python'], ['SQL', ''], ['PowerShell', 'powershell'], ['Java', 'java'], ['Rust', 'rust'], ['Go', 'go']] },
+            { cat: 'Web', items: [['Node.js', 'nodejs'], ['Laravel', 'laravel'], ['Livewire', 'livewire'], ['React', 'react'], ['FastAPI', 'fastapi'], ['Astro', 'astro'], ['Tailwind', 'tailwind']] },
+            { cat: t('Escritorio', 'Desktop'), items: [['WinForms', 'windows'], ['.NET', 'dotnet'], ['Electron', 'electron']] },
+            { cat: t('Datos', 'Data'), items: [['SQL Server', 'sqlserver'], ['PostgreSQL', 'postgresql'], ['SAP HANA', 'sap'], ['SQLite', 'sqlite'], ['MySQL', 'mysql'], ['Supabase', 'supabase'], ['Firebase', 'firebase']] },
+            { cat: t('Servidores', 'Servers'), items: [['Proxmox', 'proxmox'], ['Linux', 'linux'], ['systemd', ''], ['Caddy', 'caddy'], ['SSH', 'ssh'], ['Docker', 'docker'], ['Windows Server', 'windows']] },
+            { cat: t('3D y video', '3D and video'), items: [['Blender', 'blender'], ['Three.js', 'threejs'], ['Remotion', ''], ['FFmpeg', 'ffmpeg']] },
+            { cat: t('IA', 'AI'), items: [['OpenClaw', 'openclaw'], ['Hermes Agent', 'hermes'], ['API Gemini', 'gemini'], ['API OpenAI', 'chatgpt'], ['API Claude', 'claude'], ['API DeepSeek', 'deepseek'], ['API Qwen', 'qwen'], ['API MiniMax', 'minimax'], ['API ElevenLabs', 'elevenlabs'], ['Higgsfield (Seedance 2.6)', 'seedance'], [t('Chatbots y agentes con herramientas', 'Chatbots and tool-using agents'), ''], [t('Lectura de imágenes', 'Image reading'), ''], [t('Transcripción de voz', 'Speech transcription'), '']] },
+            { cat: t('Desarrollo y pruebas', 'Development and testing'), items: [['Git', 'git'], ['GitHub Actions', 'githubactions'], ['Vercel', 'vercel'], ['Playwright', 'playwright']] },
+          ].map((g) => (
+            <div>
+              <dt>{g.cat}</dt>
+              <dd class="logos">
+                {g.items.map(([nombre, logo]) => (
+                  <span class="herr">
+                    {logo && <img src={`/logos/${logo}.svg`} alt="" width="16" height="16" loading="lazy" class={['vercel', 'ssh', 'astro', 'electron', 'rust', 'chatgpt', 'hermes', 'elevenlabs', 'threejs'].includes(logo) ? 'claro' : ''} />}
+                    {nombre}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="reveal d1">
+        <h2 class="h-sec">{t('Trayectoria', 'Experience')}</h2>
+        <figure class="foto-grad">
+          <Image src={fotoGraduacion} alt={t('Leonardo Madrigal en su graduación de Ingeniería en Desarrollo y Gestión de Software', 'Leonardo Madrigal at his Software Development and Management engineering graduation')} widths={[320, 640]} sizes="320px" format="webp" quality={85} />
+          <figcaption>{t('Graduación de Ingeniería, Universidad Tecnológica de Tabasco.', 'Engineering graduation, Universidad Tecnológica de Tabasco.')}</figcaption>
+        </figure>
+        <ol class="linea">
+          <li>
+            <span class="tiny">{t('Dic. 2024 a hoy', 'Dec 2024 to present')}</span>
+            <b>{t('Auxiliar CARPOS', 'CARPOS Assistant')}</b>
+            <p>{t('Cuadro las ventas del punto de venta contra SAP y resuelvo las diferencias. Los proyectos de mi trabajo salieron de aquí.', 'I reconcile point-of-sale sales against SAP and resolve discrepancies. My work projects came out of this job.')}</p>
+          </li>
+          <li>
+            <span class="tiny">{t('Dic. 2023 a may. 2024', 'Dec 2023 to May 2024')}</span>
+            <b>{t('Implementador de TI', 'IT Implementer')}</b>
+            <p>{t('Servidores de dominio en Windows Server, clonación de bases, paquetes de actualización y migraciones en SQL Server.', 'Domain servers on Windows Server, database cloning, update packages and SQL Server migrations.')}</p>
+          </li>
+          <li>
+            <span class="tiny">{t('2023 a 2025', '2023 to 2025')}</span>
+            <b>{t('Ingeniería en Desarrollo y Gestión de Software', 'Engineering in Software Development and Management')}</b>
+            <p>{t('Universidad Tecnológica de Tabasco. Antes, TSU en la misma carrera (2021 a 2023).', 'Universidad Tecnológica de Tabasco. Before that, an associate degree (TSU) in the same field (2021 to 2023).')}</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ CONTACTO ══════════════════════ -->
+  <footer>
+    <div class="wrap pie">
+      <div>
+        <h2 class="h-sec">{t('¿Platicamos?', 'Let’s talk')}</h2>
+      </div>
+      <div class="enlaces">
+        <a class="enlace" href="mailto:leonidaismadrigalpardo@gmail.com">leonidaismadrigalpardo@gmail.com</a>
+        <a class="enlace" href="mailto:leomadrigalpardo@outlook.com">leomadrigalpardo@outlook.com</a>
+        <a class="enlace" href="tel:+529932408301">+52 993 240 8301</a>
+        <a class="enlace" href="https://github.com/LeoStudioCode" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="nota">
+        {t('Todas las capturas de los sistemas usan datos de prueba; ninguna muestra información real.', 'All system screenshots use sample data; none shows real information. The interfaces are in Spanish.')}
+      </p>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  /* ---------- Portada ---------- */
+  .hero {
+    position: relative;
+    padding-top: clamp(40px, 7vw, 88px);
+    padding-bottom: clamp(24px, 4vw, 48px);
+    background:
+      radial-gradient(1100px 520px at 78% -8%, var(--luz-1), transparent 62%),
+      radial-gradient(760px 420px at 8% 4%, var(--luz-2), transparent 60%);
+  }
+
+  /* Selector de idioma: va flotando en el margen de arriba, no empuja la portada. */
+  .idioma {
+    position: absolute;
+    top: clamp(8px, 2vw, 24px);
+    right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 14px;
+    color: var(--ink-faint);
+  }
+  .idioma a {
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .idioma a:hover { color: var(--accent); }
+  .idioma a[aria-current] { color: var(--accent); font-weight: 700; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .hero-texto { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .hero-texto .lead { max-width: 40ch; }
+
+  .persona { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .persona > div { min-width: 0; }
+  .persona :global(.cara) {
+    width: clamp(84px, 9vw, 120px);
+    height: auto;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+  }
+  .nombre { font-size: clamp(34px, 4.6vw, 60px); }
+  .carrera { margin: 12px 0 0; color: var(--accent); font-size: 15px; font-weight: 600; }
+
+  .ficha {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .ficha li { display: inline-flex; align-items: center; gap: 8px; }
+  .ficha svg { width: 17px; height: 17px; flex: none; color: var(--ink-faint); }
+
+  .pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+  }
+  .pasos li {
+    counter-increment: paso;
+    border-top: 2px solid var(--accent);
+    padding-top: 12px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .pasos b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
+  .pasos b::before { content: counter(paso) ". "; color: var(--accent); }
+
+  .enlaces { display: flex; flex-wrap: wrap; gap: 9px; }
+
+  /* Contacto sin recuadro: así el botón del CV es lo que resalta. */
+  .contactos { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 26px; }
+  @media (max-width: 480px) { .contactos { grid-template-columns: 1fr; } }
+  .contactos .enlace {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .contactos .enlace:hover { color: var(--accent); }
+
+  .hero-pila {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+  .pila-item { min-width: 0; }
+  .pila-item.p1 { grid-column: 1 / -1; }
+
+  /* ---------- Cifras ---------- */
+  .cifras {
+    list-style: none;
+    margin: clamp(40px, 6vw, 72px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .cifras li {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cifras span { overflow-wrap: anywhere; }
+  .cifras li + li { border-left: 1px solid var(--rule-soft); }
+  .cifras b {
+    font-variation-settings: "wdth" 112, "wght" 750;
+    font-size: clamp(24px, 3.2vw, 34px);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .cifras span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Fondos alternos ---------- */
+  .alterna { background: var(--ground-2); }
+
+  /* ---------- Pares de capturas ---------- */
+  .par {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+  }
+
+  /* ---------- Rejilla web ---------- */
+  .rejilla-web {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 34px);
+  }
+  .web-item { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .web-pie .chips { min-width: 0; }
+  .web-item.ancho { grid-column: 1 / -1; }
+
+  .web-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .web-pie h3 {
+    font-variation-settings: "wdth" 108, "wght" 700;
+    font-size: 19px;
+    margin: 0 0 4px;
+  }
+  .web-pie p { margin: 0; color: var(--ink-soft); font-size: 14.5px; max-width: 44ch; }
+
+  /* ---------- Infraestructura ---------- */
+  .infra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2.6vw, 28px);
+    min-width: 0;
+  }
+  .infra-card {
+    min-width: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .infra-card h3 {
+    font-variation-settings: "wdth" 108, "wght" 700;
+    font-size: 21px;
+    margin: 0;
+  }
+  .infra-card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .terminal {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+    background: #070B0F;
+    border: 1px solid var(--rule-soft);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    overflow-x: auto;
+  }
+  .t-linea { white-space: pre; color: var(--ink-soft); }
+  .t-linea i { color: var(--accent); font-style: normal; padding-right: 8px; }
+  .t-linea.ok { color: var(--live); }
+  .t-linea.dim { color: var(--ink-faint); }
+
+  .rasgos {
+    list-style: none;
+    margin: 4px 0 2px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .rasgos li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .rasgos li::before {
+    content: "";
+    width: 10px; height: 2px;
+    background: var(--accent);
+    flex: none;
+    transform: translateY(-4px);
+  }
+
+  .automatiza { margin-top: clamp(28px, 4vw, 44px); }
+  .automatiza h3 { margin: 0 0 16px; font-size: 19px; }
+  .automatiza ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 34px;
+  }
+  .automatiza li {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .automatiza li b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Perfil ---------- */
+  .perfil-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 68px);
+  }
+  .perfil-grid h2 { margin-bottom: 24px; }
+
+  .foto-grad { margin: 0 0 30px; max-width: 320px; }
+  .foto-grad :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+  }
+  .foto-grad figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-faint); }
+
+  .stack { margin: 0; display: grid; gap: 0; }
+  .stack > div {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 18px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .stack dt {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+  .stack dd { margin: 0; font-size: 15px; color: var(--ink); }
+  .stack dd.logos { display: flex; flex-wrap: wrap; gap: 7px; }
+  .herr {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border: 1px solid var(--rule-soft);
+    border-radius: 999px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+  .herr img { width: 16px; height: 16px; flex: none; object-fit: contain; }
+  .herr img.claro { filter: invert(1) brightness(1.6); }
+
+  .linea { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .linea li {
+    display: grid;
+    gap: 4px;
+    padding-left: 20px;
+    border-left: 2px solid var(--rule);
+    position: relative;
+  }
+  .linea li::before {
+    content: "";
+    position: absolute;
+    left: -5px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .linea b {
+    font-variation-settings: "wdth" 106, "wght" 700;
+    font-size: 17px;
+  }
+  .linea p { margin: 0; color: var(--ink-soft); font-size: 14.5px; max-width: 46ch; }
+
+  /* ---------- Busco equipo ---------- */
+  .busco {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--live);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .busco::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+    box-shadow: 0 0 0 4px var(--live-dim);
+  }
+
+  /* ---------- Pie ---------- */
+  .pie { display: grid; gap: 24px; }
+  .pie .enlaces { gap: 9px; }
+  .nota {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin: 4px 0 0;
+    max-width: 66ch;
+    line-height: 1.7;
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .infra { grid-template-columns: 1fr; }
+    .perfil-grid { grid-template-columns: 1fr; }
+    .automatiza ul { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .hero-pila { grid-template-columns: 1fr; }
+    .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cifras li { padding: 14px 14px; }
+    .cifras li:nth-child(3) { border-left: none; }
+    .cifras li:nth-child(n + 3) { border-top: 1px solid var(--rule-soft); }
+    .rejilla-web { grid-template-columns: 1fr; }
+    .par { grid-template-columns: 1fr; }
+    .stack > div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
