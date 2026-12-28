@@ -125,12 +125,31 @@ const descripcion = t(
     <div class="wrap">
       <div class="sec-cab">
         <h2 class="h-sec">{t('Chatbots y agentes de IA', 'AI chatbots and agents')}</h2>
-        <p>{t('Un chatbot que usa herramientas reales y un agente que analiza el mercado con dinero simulado.', 'A chatbot that uses real tools and an agent that analyzes the market with simulated money.')}</p>
+        <p>{t('Un chatbot que consulta a sus propios especialistas, otro hecho con OpenClaw y un agente que analiza el mercado con dinero simulado.', 'A chatbot that consults its own specialists, another one built on OpenClaw, and an agent that analyzes the market with simulated money.')}</p>
       </div>
 
       <Proyecto
         lang={lang}
-        nombre="Chatbot"
+        nombre={t('Chatbot con especialistas', 'Chatbot with specialists')}
+        clave="Chatbot con especialistas"
+        tipo={t('Varios agentes de IA con herramientas propias', 'Multiple AI agents with custom-built tools')}
+        resumen={t('Se le habla a un solo chatbot, por Telegram o WhatsApp, con texto, voz o fotos. Lo de dinero se lo consulta a Finanzas y lo laboral a Trabajo. Un tercer especialista, Taller, programa y prueba en contenedores aparte. El del video, Tienda, es una demostración: consulta las ventas y existencias de un punto de venta sin poder cambiarlas. Cada uno tiene su chat, su memoria y sus herramientas.', 'You talk to a single chatbot, on Telegram or WhatsApp, with text, voice or photos. It asks the Finance specialist about money and the Work specialist about work matters. A third one, Workshop, writes and tests code in separate containers. The one in the video, Store, is a demo: it checks a point of sale’s sales and stock without being able to change them. Each has its own chat, memory and tools.')}
+        stack={['Hermes Agent', 'Python', 'Node.js', 'SQLite', 'Linux', 'Telegram', 'WhatsApp']}
+        datos={[t('4 agentes, un especialista de demostración y más de 35 herramientas propias', '4 agents, one demo specialist and over 35 custom tools'), t('Pide un «sí» antes de escribirle a alguien más', 'Asks for a “yes” before messaging anyone else'), t('Entiende y contesta con voz en el mismo servidor', 'Speech recognition and voice replies run on the same server'), t('Finanzas lleva gastos, presupuesto, deudas y suscripciones', 'Finance tracks expenses, budget, debts and subscriptions'), t('Busca archivos en la PC, crea y edita documentos y analiza videos', 'Finds files on the PC, creates and edits documents and analyzes videos')]}
+        estado="ninguno"
+      >
+        <VideoDemo lang={lang} archivo="agentes" segundos={57} etiqueta={t('Chatbot con especialistas', 'Chatbot with specialists')} descripcion={t('Video del chatbot: se le pregunta por las ventas y lo que se está acabando, consulta al especialista Tienda, registra un gasto con la foto de un ticket y espera un «sí» antes de escribirle a otra persona', 'Chatbot video: you ask about sales and what is running low, it consults the Store specialist, saves an expense from a photo of a receipt and waits for a “yes” before messaging another person')} />
+        <ol class="pasos" aria-label={t('Cómo trabaja el chatbot', 'How the chatbot works')}>
+          <li><b>{t('Recibe', 'Receives')}</b>{t('Texto, voz o foto. La voz se transcribe primero.', 'Text, voice or photo. Voice is transcribed first.')}</li>
+          <li><b>{t('Reparte', 'Delegates')}</b>{t('Lo resuelve él o le pregunta al especialista que toca.', 'It handles the request or asks the right specialist.')}</li>
+          <li><b>{t('Confirma', 'Confirms')}</b>{t('Para escribirle a otra persona espera un «sí»; lo revisa el código, no la IA.', 'It waits for a “yes” before messaging someone else; the code checks it, not the AI.')}</li>
+          <li><b>{t('Ejecuta', 'Runs')}</b>{t('Usa la herramienta, guarda el resultado y contesta.', 'Uses the tool, saves the result and replies.')}</li>
+        </ol>
+      </Proyecto>
+
+      <Proyecto
+        lang={lang}
+        nombre={t('Chatbot con OpenClaw', 'Chatbot with OpenClaw')}
         clave="Chatbot de WhatsApp"
         tipo={t('Agente de IA con herramientas propias', 'AI agent with custom-built tools')}
         resumen={t('Recibe por WhatsApp y Telegram texto, notas de voz y fotos. El modelo escoge la herramienta y el código la ejecuta: anota gastos, pone recordatorios, crea documentos y resume videos.', 'Takes text messages, voice notes and photos on WhatsApp and Telegram. The model picks the tool and the code runs it: it logs expenses, sets reminders, creates documents and summarizes videos.')}
@@ -138,8 +157,8 @@ const descripcion = t(
         datos={[t('35 herramientas propias en 5 módulos, más un candado de seguridad', '35 custom tools in 5 modules, plus a safety lock'), t('Pide un «sí» antes de escribirle a alguien más', 'Asks for a “yes” before messaging anyone else'), t('Transcribe los audios en el mismo servidor', 'Transcribes audio on the same server'), t('Cada usuario tiene su propio chatbot, aislado de los demás', 'Each user has their own chatbot, isolated from the others')]}
         estado="ninguno"
       >
-        <VideoDemo lang={lang} archivo="chatbot" segundos={49} etiqueta="Chatbot" descripcion={t('Video del chatbot: se le escribe, se le habla o se le manda la foto de un ticket; guarda el gasto y, antes de mandar un mensaje a otra persona, espera un «sí»', 'Chatbot video: you text it, talk to it or send it a photo of a receipt; it saves the expense and, before messaging another person, it waits for a “yes”')} />
-        <ol class="pasos" aria-label={t('Cómo trabaja el chatbot', 'How the chatbot works')}>
+        <VideoDemo lang={lang} archivo="chatbot" segundos={49} etiqueta={t('Chatbot con OpenClaw', 'Chatbot with OpenClaw')} descripcion={t('Video del chatbot: se le escribe, se le habla o se le manda la foto de un ticket; guarda el gasto y, antes de mandar un mensaje a otra persona, espera un «sí»', 'Chatbot video: you text it, talk to it or send it a photo of a receipt; it saves the expense and, before messaging another person, it waits for a “yes”')} />
+        <ol class="pasos" aria-label={t('Cómo trabaja el chatbot con OpenClaw', 'How the OpenClaw chatbot works')}>
           <li><b>{t('Recibe', 'Receives')}</b>{t('Texto, voz o foto. La voz se transcribe primero.', 'Text, voice or photo. Voice is transcribed first.')}</li>
           <li><b>{t('Decide', 'Decides')}</b>{t('El modelo entiende la petición y escoge la herramienta.', 'The model understands the request and picks the tool.')}</li>
           <li><b>{t('Confirma', 'Confirms')}</b>{t('Lo delicado espera un «sí»; lo revisa el código, no la IA.', 'Sensitive actions wait for a “yes”; the code checks it, not the AI.')}</li>
@@ -206,7 +225,9 @@ const descripcion = t(
         datos={[t('3 módulos: retiros, efectivo y facturas', '3 modules: withdrawals, cash and invoices'), t('Consulta directa a la tienda en retiros y efectivo', 'Queries the store directly for withdrawals and cash'), t('Roles y permisos por módulo', 'Per-module roles and permissions')]}
         invertido={true}
       >
+        <VideoDemo lang={lang} archivo="facturas" segundos={65} etiqueta={t('Conciliación de facturas', 'Invoice reconciliation')} descripcion={t('Video de la conciliación de facturas: la app compara el punto de venta contra SAP por centro, llega a una factura de 49 tickets y encuentra los dos que no cuadran', 'Invoice reconciliation video: the app compares the point of sale against SAP by cost center, opens an invoice with 49 receipts and finds the two that don’t match')} />
         <Captura lang={lang} prueba src={reportesFacturas} alt={t('Conciliación de facturas con centros que cuadran y diferencias', 'Invoice reconciliation showing matching cost centers and discrepancies')} etiqueta={t('Conciliación de facturas', 'Invoice reconciliation')} pie={t('Conciliación de facturas: cada centro contra SAP, con sus diferencias marcadas', 'Invoice reconciliation: each cost center against SAP, with discrepancies flagged')} ancho={1440} />
+        <VideoDemo lang={lang} archivo="f9" segundos={25} etiqueta={t('Retiros de efectivo (F9)', 'Cash withdrawals (F9)')} descripcion={t('Video del reporte F9: junta los retiros de cajas y mostrador en un solo reporte y, si el servidor central va atrasado, consulta directo a la tienda', 'F9 report video: it combines register and counter withdrawals into one report and, if the central server is behind, queries the store directly')} />
         <div class="par">
           <Captura lang={lang} prueba src={reportesRetiros} alt={t('Reporte de retiros de efectivo por centro y cajero', 'Cash withdrawal report by cost center and cashier')} etiqueta={t('Retiros (F9)', 'Withdrawals (F9)')} pie={t('Retiros de efectivo de todos los centros, con su cierre', 'Cash withdrawals from all cost centers, with their closing')} ancho={900} />
           <Captura lang={lang} prueba src={reportesEfectivo} alt={t('Reporte de efectivo cobrado por centro con cashback', 'Report of cash collected by cost center, with cashback')} etiqueta={t('Efectivo', 'Cash')} pie={t('Efectivo cobrado por tienda, menos cashback', 'Cash collected per store, minus cashback')} ancho={900} />

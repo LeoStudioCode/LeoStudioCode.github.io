@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.690 line:90%
+This invoice covers forty-nine receipts. Forty-seven match. What about the other two?
+
+00:00:07.370 --> 00:00:12.510 line:90%
+The app compares what the point of sale invoiced against SAP accounting, store by store.
+
+00:00:13.100 --> 00:00:19.470 line:90%
+An invoice can be issued up to thirty days after the sale, so it searches again only in the stores that come up short.
+
+00:00:19.970 --> 00:00:25.740 line:90%
+The total can match while the pre-tax base doesn’t. That’s why it also compares each tax rate.
+
+00:00:26.500 --> 00:00:31.700 line:90%
+You filter by difference, two stores remain, and you open one to see its invoices for the day.
+
+00:00:32.430 --> 00:00:37.410 line:90%
+Here, receipts are compared against SAP CAR, where the stores’ sales arrive.
+
+00:00:38.100 --> 00:00:44.350 line:90%
+Each system identifies the receipt differently. The app matches them by date, register and number.
+
+00:00:45.630 --> 00:00:51.200 line:90%
+One is missing an item. The other receipt isn’t there. Together they add up to the store’s difference.
+
+00:00:52.830 --> 00:00:58.370 line:90%
+A week is queried two days at a time, to avoid overloading the database the stores also use.
+
+00:00:59.100 --> 00:01:02.910 line:90%
+And it exports to Excel, with a sheet that explains how to read it.

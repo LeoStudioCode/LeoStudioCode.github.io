@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.690 line:90%
+Esta factura junta cuarenta y nueve tickets. Cuarenta y siete cuadran. ¿Qué pasa con los otros dos?
+
+00:00:07.370 --> 00:00:12.510 line:90%
+La app compara lo facturado en el punto de venta contra el SAP contable, centro por centro.
+
+00:00:13.100 --> 00:00:19.470 line:90%
+Como una factura puede salir hasta treinta días después de la venta, vuelve a buscar solo en los centros donde falta.
+
+00:00:19.970 --> 00:00:25.740 line:90%
+El total puede cuadrar y la base sin impuestos no. Por eso también compara cada tasa.
+
+00:00:26.500 --> 00:00:31.700 line:90%
+Filtras por diferencia, quedan dos centros, y entras a uno a ver sus facturas del día.
+
+00:00:32.430 --> 00:00:37.410 line:90%
+Aquí los tickets se comparan contra SAP CAR, donde llegan las ventas de las tiendas.
+
+00:00:38.100 --> 00:00:44.350 line:90%
+Cada sistema identifica el ticket de forma distinta. La app los empareja por fecha, caja y número.
+
+00:00:45.630 --> 00:00:51.200 line:90%
+A uno le falta un artículo. El otro ticket no está. Juntos suman la diferencia del centro.
+
+00:00:52.830 --> 00:00:58.370 line:90%
+Una semana se consulta de dos días en dos, para no cargar la base que también usan las tiendas.
+
+00:00:59.100 --> 00:01:02.910 line:90%
+Y se exporta a Excel, con una hoja que explica cómo leerlo.
