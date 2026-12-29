@@ -1,6 +1,10 @@
 ---
 // Video de demostración: corre solo, mudo y en bucle mientras se ve; el botón lo pone desde el inicio con sonido.
+// Mudo usa el de 720 (se ve en chico); con sonido, en compu, cambia al de 1080. Portada borrosa incrustada mientras llega.
 // Archivos en public/video: {archivo}-1080.mp4, -720.mp4, -portada.webp, -es.vtt, -en.vtt
+import path from 'node:path';
+import { borrosa } from '../borrosa';
+
 interface Props {
   archivo: string;
   etiqueta: string;
@@ -11,6 +15,7 @@ interface Props {
 const { archivo, etiqueta, descripcion, segundos, lang = 'es' } = Astro.props;
 const en = lang === 'en';
 const base = `/video/${archivo}`;
+const fondo = await borrosa(path.resolve(`public/video/${archivo}-portada.webp`));
 ---
 
 <figure class="video" data-video={archivo}>
@@ -19,9 +24,8 @@ const base = `/video/${archivo}`;
     <span class="etiqueta">{etiqueta}</span>
   </div>
   <div class="cuadro">
-    <video controls muted loop playsinline preload="none" width="1920" height="1080" poster={`${base}-portada.webp`} aria-label={descripcion}>
-      <source src={`${base}-720.mp4`} type="video/mp4" media="(max-width: 760px)" />
-      <source src={`${base}-1080.mp4`} type="video/mp4" />
+    <video controls muted loop playsinline preload="none" width="1920" height="1080" data-portada={`${base}-portada.webp`} data-grande={`${base}-1080.mp4`} style={`background-image:${fondo}`} aria-label={descripcion}>
+      <source src={`${base}-720.mp4`} type="video/mp4" />
       <track kind="captions" srclang="es" label="Español" src={`${base}-es.vtt`} />
       <track kind="subtitles" srclang="en" label="English" src={`${base}-en.vtt`} default={en} />
     </video>
@@ -48,6 +52,7 @@ const base = `/video/${archivo}`;
       var pausado = quieto; // lo pausó la persona (o pidió menos movimiento)
       var visible = false;
       var conSonido = false;
+      var espera = 0;
 
       function correr() { var p = v.play(); if (p) p.catch(function () {}); }
       function mudo() {
@@ -71,6 +76,7 @@ const base = `/video/${archivo}`;
         if (conSonido) { mudo(); return; }
         conSonido = true;
         pausado = false;
+        if (v.dataset.grande && window.innerWidth > 760) { v.src = v.dataset.grande; v.removeAttribute('data-grande'); }
         v.currentTime = 0;
         v.loop = false;
         v.muted = false;
@@ -88,10 +94,17 @@ const base = `/video/${archivo}`;
         new IntersectionObserver(function (e) {
           visible = e[e.length - 1].isIntersecting;
           if (conSonido) return; // con sonido manda la persona
-          if (visible && !pausado) correr();
+          clearTimeout(espera);
+          // Si solo va de paso al bajar, no se descarga
+          if (visible && !pausado) espera = setTimeout(correr, 250);
           else if (!visible && !v.paused) v.pause();
         }, { threshold: 0.35 }).observe(v);
-      }
+        new IntersectionObserver(function (e, o) {
+          if (!e[e.length - 1].isIntersecting) return;
+          v.poster = v.dataset.portada;
+          o.disconnect();
+        }, { rootMargin: '1500px 0px' }).observe(v);
+      } else v.poster = v.dataset.portada;
     });
   })();
 </script>
@@ -117,7 +130,7 @@ const base = `/video/${archivo}`;
   .punto:nth-child(2) { background: #FEBC2E; }
   .punto:nth-child(3) { background: #28C840; }
   .etiqueta { font-size: 12.5px; color: var(--ink-faint); margin-left: 8px; }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000 center / 100% 100% no-repeat; }
   .mandos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 12px; }
   .mandos[hidden] { display: none; }
   button {
