@@ -1,0 +1,158 @@
+---
+// Todos los videos en chiquito, en fila. Al tocar uno se abre grande y con sonido; se pasa de uno a otro con Anterior / Siguiente.
+// Archivos en public/video: {archivo}-mini.webp además de los que usa VideoDemo.
+interface Props {
+  lang?: 'es' | 'en';
+  videos: { archivo: string; nombre: string; segundos: number }[];
+}
+const { lang = 'es', videos } = Astro.props;
+const en = lang === 'en';
+const t = (es: string, ingles: string) => (en ? ingles : es);
+const reloj = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<section class="fila-videos" id="videos" aria-labelledby="videos-titulo">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="videos-titulo">{t('Mis proyectos en video', 'My projects on video')}</h2>
+      <p>{t('Toca uno para verlo con sonido.', 'Pick one to watch it with sound (in Spanish, with English subtitles).')}</p>
+    </div>
+    <ul>
+      {videos.map((v) => (
+        <li>
+          <button type="button" data-abre-video={v.archivo} data-nombre={v.nombre} aria-label={`${t('Ver video', 'Watch video')}: ${v.nombre}, ${v.segundos} ${t('segundos', 'seconds')}`}>
+            <span class="mini">
+              <img src={`/video/${v.archivo}-mini.webp`} alt="" width="480" height="270" decoding="async" />
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+              <span class="dura">{reloj(v.segundos)}</span>
+            </span>
+            <span class="nombre">{v.nombre}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog id="cine" aria-labelledby="cine-nombre">
+    <div class="caja">
+      <div class="arriba">
+        <h3 id="cine-nombre" aria-live="polite"></h3>
+        <button type="button" class="cerrar" aria-label={t('Cerrar', 'Close')}>&times;</button>
+      </div>
+      <video controls playsinline preload="none"></video>
+      <div class="abajo">
+        <button type="button" class="ant">&#8249; {t('Anterior', 'Previous')}</button>
+        <span class="cuenta"><span class="num"></span><a href="#videos">{t('Ir al proyecto', 'Go to project')}</a></span>
+        <button type="button" class="sig">{t('Siguiente', 'Next')} &#8250;</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script is:inline define:vars={{ en }}>
+  (function () {
+    var cine = document.getElementById('cine');
+    var v = cine.querySelector('video');
+    var botones = Array.prototype.slice.call(document.querySelectorAll('[data-abre-video]'));
+    var liga = cine.querySelector('.cuenta a');
+    var actual = 0;
+    var pausados = [];
+
+    function pista(nombre, idioma, etiqueta) {
+      var p = document.createElement('track');
+      p.kind = idioma === 'es' ? 'captions' : 'subtitles';
+      p.srclang = idioma;
+      p.label = etiqueta;
+      p.src = '/video/' + nombre + '-' + idioma + '.vtt';
+      p.default = en && idioma === 'en';
+      return p;
+    }
+
+    function poner(i) {
+      actual = (i + botones.length) % botones.length;
+      var b = botones[actual];
+      var nombre = b.dataset.abreVideo;
+      cine.querySelector('#cine-nombre').textContent = b.dataset.nombre;
+      cine.querySelector('.num').textContent = (actual + 1) + (en ? ' of ' : ' de ') + botones.length;
+      v.replaceChildren(pista(nombre, 'es', 'Español'), pista(nombre, 'en', 'English'));
+      v.poster = '/video/' + nombre + '-portada.webp';
+      v.src = '/video/' + nombre + (window.innerWidth > 760 ? '-1080.mp4' : '-720.mp4');
+      v.muted = false;
+      var p = v.play();
+      if (p) p.catch(function () {});
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'fila-video-' + nombre, title: 'Vio el video desde la fila: ' + nombre, event: true });
+    }
+
+    botones.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        // Los videos de la página se callan mientras este está abierto
+        pausados = Array.prototype.filter.call(document.querySelectorAll('[data-video] video'), function (x) { return !x.paused; });
+        pausados.forEach(function (x) { x.pause(); });
+        cine.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        poner(i);
+      });
+    });
+    cine.querySelector('.ant').addEventListener('click', function () { poner(actual - 1); });
+    cine.querySelector('.sig').addEventListener('click', function () { poner(actual + 1); });
+    cine.querySelector('.cerrar').addEventListener('click', function () { cine.close(); });
+    cine.addEventListener('click', function (e) { if (e.target === cine) cine.close(); });
+    cine.addEventListener('keydown', function (e) {
+      if (e.target === v) return; // ahí las flechas adelantan el video
+      if (e.key === 'ArrowLeft') poner(actual - 1);
+      if (e.key === 'ArrowRight') poner(actual + 1);
+    });
+    cine.addEventListener('close', function () {
+      v.pause();
+      v.removeAttribute('src');
+      v.load(); // deja de descargar
+      document.documentElement.style.overflow = '';
+      pausados.forEach(function (x) { if (x.muted) x.play().catch(function () {}); });
+    });
+    liga.addEventListener('click', function (e) {
+      e.preventDefault();
+      var donde = document.querySelector('[data-video="' + botones[actual].dataset.abreVideo + '"]');
+      pausados = [];
+      cine.close();
+      donde.scrollIntoView({ block: 'center' });
+    });
+  })();
+</script>
+
+<style>
+  .fila-videos { padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--rule-soft); }
+  .cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 18px; }
+  h2 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-variation-settings: "wdth" 110, "wght" 720; letter-spacing: -0.015em; line-height: 1.15; }
+  .cab p { margin: 0; font-size: 15px; color: var(--ink-faint); }
+
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+  li button { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; text-align: left; cursor: pointer; }
+  .mini { position: relative; display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--surface); transition: border-color .2s; }
+  .mini img { width: 100%; height: auto; }
+  .mini svg { position: absolute; inset: 0; margin: auto; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--boton); color: var(--boton-tinta); }
+  .dura { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(3, 14, 20, .82); color: var(--ink); font-size: 12px; line-height: 1.5; }
+  .nombre { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; }
+  li button:hover .mini, li button:focus-visible .mini { border-color: var(--accent); }
+  li button:hover .nombre { color: var(--ink); }
+
+  @media (max-width: 1000px) {
+    /* En pantallas chicas la fila se desliza con el dedo */
+    ul { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter) * -1); padding: 3px var(--gutter) 12px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+    li { flex: 0 0 172px; scroll-snap-align: start; }
+  }
+
+  dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(10px, 2.5vw, 32px); border: 0; background: #030E14; color: var(--ink); }
+  dialog[open] { display: grid; place-items: center; }
+  dialog::backdrop { background: none; }
+  .caja { width: min(100%, 1280px, calc((100dvh - 190px) * 16 / 9)); min-width: min(100%, 300px); }
+  .arriba, .abajo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .arriba { margin-bottom: 12px; }
+  .abajo { margin-top: 12px; }
+  h3 { margin: 0; font-size: clamp(17px, 2vw, 22px); line-height: 1.2; }
+  dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+  .abajo button, .cerrar { min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
+  .cerrar { width: 44px; padding: 0; font-size: 24px; line-height: 1; flex: none; }
+  .abajo .sig { background: var(--boton); border-color: var(--boton); color: var(--boton-tinta); font-weight: 600; }
+  .abajo button:hover, .cerrar:hover { border-color: var(--accent); }
+  .cuenta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; font-size: 14px; color: var(--ink-faint); text-align: center; }
+</style>

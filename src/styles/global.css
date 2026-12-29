@@ -250,3 +250,6 @@ footer {
   padding-block: 40px 56px;
   margin-top: 40px;
 }
+
+/* Atajo a la fila de videos: solo donde la fila queda después de las fotos de la portada */
+@media (min-width: 901px) { .enlace.ir-videos { display: none; } }

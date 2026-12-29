@@ -7,6 +7,7 @@ import fotoGraduacion from '../assets/img/leonardo-graduacion.jpg';
 import Captura from './Captura.astro';
 import Proyecto from './Proyecto.astro';
 import VideoDemo from './VideoDemo.astro';
+import FilaVideos from './FilaVideos.astro';
 
 import monitorCuadre from '../assets/img/monitor-cuadre.png';
 import monitorGuardias from '../assets/img/monitor-guardias.png';
@@ -84,6 +85,10 @@ const descripcion = t(
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"></path></svg>
             {t('CV en inglés', 'CV in Spanish')}
           </a>
+          <a class="enlace ir-videos" href="#videos">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+            {t('Ver mis videos', 'Watch my videos')}
+          </a>
         </div>
         <div class="enlaces contactos reveal d3">
           <a class="enlace" href="mailto:leonidaismadrigalpardo@gmail.com">
@@ -119,6 +124,20 @@ const descripcion = t(
     </div>
 
   </header>
+
+  <!-- ══════════════════════ VIDEOS ══════════════════════ -->
+  <FilaVideos
+    lang={lang}
+    videos={[
+      { archivo: 'agentes', nombre: t('Chatbot con especialistas', 'Chatbot with specialists'), segundos: 57 },
+      { archivo: 'chatbot', nombre: t('Chatbot con OpenClaw', 'Chatbot with OpenClaw'), segundos: 49 },
+      { archivo: 'monitor', nombre: 'Monitor de Ventas', segundos: 66 },
+      { archivo: 'facturas', nombre: t('Conciliación de facturas', 'Invoice reconciliation'), segundos: 65 },
+      { archivo: 'f9', nombre: t('Retiros de efectivo (F9)', 'Cash withdrawals (F9)'), segundos: 25 },
+      { archivo: 'pos', nombre: t('Punto de venta', 'Point of Sale'), segundos: 42 },
+      { archivo: 'quizz', nombre: 'QuizzApp', segundos: 51 },
+    ]}
+  />
 
   <!-- ══════════════════════ CHATBOTS Y AGENTES ══════════════════════ -->
   <section class="seccion alterna" id="chatbots">
